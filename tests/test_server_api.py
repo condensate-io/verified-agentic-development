@@ -1,5 +1,8 @@
 import json
+import socket
 import sqlite3
+from contextlib import closing
+from http.client import HTTPConnection
 from io import BytesIO
 import threading
 from urllib.error import HTTPError
@@ -1275,15 +1278,19 @@ def test_http_server_smoke(tmp_path):
             "method": "tools/list",
             "params": {"client_id": "generic-http"},
         }).encode("utf-8")
-        mcp_request = Request(
-            f"{base_url}/mcp",
-            data=mcp_body,
-            method="POST",
-            headers={"Content-Type": "application/json"},
-        )
-        with urlopen(mcp_request) as response:
-            payload = json.loads(response.read())
-            assert response.status == 200
+        # Parse the handler's own response before host MCP middleware can reframe it.
+        client, peer = socket.socketpair()
+        with client, closing(HTTPConnection("127.0.0.1", server.server_port)) as connection:
+            client.settimeout(10)
+            server.process_request(peer, ("127.0.0.1", 54321))
+            connection.sock = client
+            connection.request("POST", "/mcp", mcp_body, {"Content-Type": "application/json"})
+            with connection.getresponse() as response:
+                assert response.status == 200
+                assert response.getheader("Transfer-Encoding") is None
+                raw = response.read()
+                assert len(raw) == int(response.getheader("Content-Length"))
+                payload = json.loads(raw)
             assert payload["id"] == 52
             assert "tools" in payload["result"]
 
