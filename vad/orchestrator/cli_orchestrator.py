@@ -152,6 +152,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="VAD CLI Orchestrator")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
+    specialists = subparsers.add_parser("specialists", help="List capabilities or inspect an atomic build report")
+    specialists.add_argument("--report", type=Path)
+
     status_p = subparsers.add_parser("status", help="Show orchestrator DAG status")
     status_p.add_argument("--tracker", default="planning_artifacts/implementation_tracker.md")
 
@@ -173,6 +176,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     args = parser.parse_args(argv)
     orchestrator = CLIOrchestrator(tracker_path=getattr(args, "tracker", "planning_artifacts/implementation_tracker.md"))
 
+    if args.command == "specialists":
+        from vad.specialists.operator import inspect_build
+        print(inspect_build(args.report))
+        return 0
     if args.command == "status":
         summary = orchestrator.get_status_summary()
         print("VAD Orchestrator DAG Status:")

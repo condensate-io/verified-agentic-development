@@ -6,7 +6,10 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 from pathlib import Path
 import shutil
-from typing import Any, Callable
+from typing import TYPE_CHECKING, Any, Callable
+
+if TYPE_CHECKING:
+    from vad.specialists.delivery import Construction
 from uuid import uuid4
 
 from pydantic import BaseModel, Field
@@ -251,6 +254,7 @@ class VerifiedDeliveryWorkflow:
         candidate_lesson_recommendation: str | None = None,
         candidate_rule_type: ProposedRuleType = ProposedRuleType.PROOF_OBLIGATION,
         simulate_drift_after_verify: bool = False,
+        construction: Construction | None = None,
     ) -> VerifiedDeliveryResult:
         """Execute all 8 steps of the Verified Delivery Flow."""
         work_item_id = f"wi-{_sanitize_id_segment(request.run_id)}"
@@ -272,7 +276,12 @@ class VerifiedDeliveryWorkflow:
             memory_gateway=self.memory_gateway,
             domain_tags=request.domain_tags,
         )
-        eip = eip_from_assessment(
+        if construction is not None:
+            construction.validate(self.workspace_dir)
+            if (request.run_id != construction.report.run_id or request.commit_sha != construction.report.source
+                    or request.risk_tier != construction.eip.risk_tier or request.eip_name != construction.eip.name):
+                raise ValueError("specialist request binding mismatch")
+        eip = construction.eip if construction else eip_from_assessment(
             request.eip_name,
             base_assessment,
             memory_gateway=self.memory_gateway,
@@ -309,7 +318,9 @@ class VerifiedDeliveryWorkflow:
             self.memory_gateway,
             domain_tags=request.domain_tags,
         )
-        proof_plan = map_proofs(
+        if construction and compute_eip_digest(enriched_eip) != initial_eip_digest:
+            raise ValueError("approved lessons changed obligations, replan specialist work")
+        proof_plan = construction.proof if construction else map_proofs(
             enriched_eip,
             memory_gateway=None,
             domain_tags=request.domain_tags,
@@ -461,6 +472,8 @@ class VerifiedDeliveryWorkflow:
             signoff_actors=[request.verifier_actor, *request.human_approvers],
         )
 
+        if construction and not construction.current(self.workspace_dir):
+            raise ValueError("specialist source drift during final verification")
         target_commit_sha = request.commit_sha
         target_tree_hash = verification_result.tree_hash
         if simulate_drift_after_verify:
@@ -492,6 +505,7 @@ class VerifiedDeliveryWorkflow:
                 "passed": verification_result.passed,
                 "fresh": freshness_result.is_fresh,
                 "obligations": len(verification_result.obligation_results),
+                **({"construction": construction.references()} if construction else {}),
             },
             eip_digest=eip_digest,
             proof_plan_digest=proof_plan_digest,
@@ -524,10 +538,17 @@ class VerifiedDeliveryWorkflow:
         # Freshness x Stage), build RunEvidence to bind exact evidence_digest,
         # persist ReleaseDecision -> save POLICY_DECIDED checkpoint.
         # ------------------------------------------------------------------
+        construction_allowed = construction is None or (
+            construction.report.decision is not None and construction.report.decision.can_release
+            and construction.effort.policy == "pass" and not eip.release_requirements.gates
+            and not proof_plan.required_manual_gates and construction.tokens.remaining is not None
+            and construction.tokens.remaining >= 0 and request.cost_usd <= eip.model_budget.max_cost
+            and verification_result.assurance_achieved.value >= eip.effective_assurance_level().value
+        )
         eval_input = AutonomyEvaluationInput(
             risk_tier=eip.risk_tier,
             stage=request.stage,
-            verification_passed=verification_result.passed,
+            verification_passed=verification_result.passed and construction_allowed,
             assurance_achieved=verification_result.assurance_achieved,
             independent_verifier=(
                 verification_result.verifier_actor.strip()
@@ -609,7 +630,8 @@ class VerifiedDeliveryWorkflow:
                 "freshness_passed": freshness_result.is_fresh,
                 "dsse_envelope": dsse_envelope.model_dump(mode="json"),
             },
-            effort=EffortEvidence(
+            model_routes=construction.references()["tasks"] if construction else [],
+            effort=construction.effort if construction else EffortEvidence(
                 effort_type=enriched_assessment.effort_type.value,
                 mees=max(70, enriched_assessment.mees_budget.minimum_score),
                 policy="pass",
@@ -619,7 +641,7 @@ class VerifiedDeliveryWorkflow:
                 complexity_delta=0,
                 maintainability_delta=0,
             ),
-            tokens=TokenEvidence(
+            tokens=construction.tokens if construction else TokenEvidence(
                 budget=enriched_assessment.token_budget,
                 estimated=1000,
                 used=1000,
