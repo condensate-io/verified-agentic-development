@@ -1,0 +1,57 @@
+status: ready
+open_questions: []
+version: 1.0.0
+name: Read an initial SQLite value through a Python API
+goal:
+  description: Read an initial SQLite value through a Python API
+  success_criteria:
+  - A fresh in-memory database yields 42 through api(db).
+non_goals:
+- Do not deploy to production.
+risk_tier: low
+autonomy_tier: assisted
+scope_boundaries:
+- app.py
+- db.sql
+invariants:
+  security: []
+  performance: []
+  functional: []
+constraints:
+  security:
+  - No shell access outside test execution.
+  privacy: []
+  operational: []
+proof_obligations:
+- id: check1
+  kind: unit
+  description: Validate Python source
+  independent_execution_required: true
+- id: check2
+  kind: unit
+  description: Validate SQL source
+  independent_execution_required: true
+- id: integration
+  kind: unit
+  description: Check the Python API against a new SQLite database
+  independent_execution_required: true
+tool_permissions:
+  allowed:
+  - python
+  denied:
+  - network
+memory_requirements:
+- scope: project
+  purpose: sample validation
+  max_payload_size: 1024
+model_budget:
+  max_tokens: 10000
+  max_cost: 1.0
+  max_loop_depth: 3
+release_requirements:
+  required: false
+  strategy: null
+  gates: []
+telemetry_requirements:
+  required: false
+  signals: []

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "eip_version": "1.0.0",
+  "eip_digest": "c1cd904c3dc1378f141287b8f79d83f03317523017cba24d61f16d616f994757",
+  "mappings": [
+    {
+      "obligation_id": "check1",
+      "test_command": "python check1.py"
+    },
+    {
+      "obligation_id": "check2",
+      "test_command": "python check2.py"
+    },
+    {
+      "obligation_id": "integration",
+      "test_command": "python integration.py"
+    }
+  ],
+  "required_manual_gates": []
+}
