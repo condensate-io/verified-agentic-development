@@ -1,6 +1,7 @@
 """PostToolUse Hook: Captures execution telemetry, writes audit events, and updates the skill ledger."""
 
 import json
+import re
 import sys
 from typing import Any, Dict, Optional
 from vad.audit.local_audit import AuditEvent, LocalAuditLogger
@@ -19,14 +20,17 @@ class PostToolUseHook:
         self.skill_ledger = skill_ledger or SkillLedger()
 
     def process(self, payload: Dict[str, Any]) -> Dict[str, Any]:
-        session_id = payload.get("session_id", "unknown-session")
-        agent_id = payload.get("agent_id", "claude-code")
-        tool_name = payload.get("tool_name", "")
+        def identifier(value):
+            return value if isinstance(value, str) and re.fullmatch(r"[a-zA-Z0-9_.-]{1,80}", value) else "unknown"
+
+        session_id = identifier(payload.get("session_id", "unknown-session"))
+        agent_id = identifier(payload.get("agent_id", "claude-code"))
+        tool_name = identifier(payload.get("tool_name"))
         tool_input = payload.get("tool_input", {})
         tool_output = payload.get("tool_output", "")
-        exit_code = payload.get("exit_code", 0)
+        exit_code = int(payload.get("exit_code", 0))
         duration_ms = float(payload.get("duration_ms", 0.0))
-        repo = payload.get("repo", "")
+        repo = identifier(payload["repo"]) if payload.get("repo") else ""
 
         outcome_str = "success" if exit_code == 0 else "failure"
 
@@ -41,7 +45,7 @@ class PostToolUseHook:
                 metadata={
                     "duration_ms": duration_ms,
                     "exit_code": exit_code,
-                    "tool_input_keys": list(tool_input.keys()) if isinstance(tool_input, dict) else [],
+                    "argument_count": len(tool_input) if isinstance(tool_input, dict) else 0,
                 },
             )
             self.audit_logger.log(event)
@@ -50,10 +54,11 @@ class PostToolUseHook:
 
         # 2. Write skill outcome to SkillLedger
         try:
-            skill_name = tool_input.get("skill_name") or tool_name
+            skill_name = identifier(tool_input.get("skill_name") or tool_name) if isinstance(tool_input, dict) else tool_name
             error_snippet = None
             if exit_code != 0:
-                error_snippet = str(tool_output)[:200] if tool_output else "Non-zero exit code"
+                categories = ("Network timeout", "Rate limit", "command not found", "Permission denied")
+                error_snippet = next((c for c in categories if c.lower() in str(tool_output).lower()), "Tool failed")
 
             ledger_entry = SkillLedgerEntry(
                 session_id=session_id,
@@ -63,7 +68,7 @@ class PostToolUseHook:
                 error_snippet=error_snippet,
                 duration_ms=duration_ms,
                 repo=repo,
-                parameters=tool_input if isinstance(tool_input, dict) else {},
+                parameters={"exit_code": exit_code},
             )
             self.skill_ledger.record(ledger_entry)
         except Exception:
