@@ -33,7 +33,8 @@ def test_repo_onboarder_flow(tmp_path):
     assert decision.target_agent == "billing-service-agent"
 
 
-def test_repo_onboarder_cli(tmp_path):
+def test_repo_onboarder_cli(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
     repo_dir = tmp_path / "test-repo"
     repo_dir.mkdir()
     (repo_dir / "README.md").write_text("# Test Repo\nSimple test component")

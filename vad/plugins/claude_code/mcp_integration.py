@@ -26,6 +26,7 @@ from vad.contracts.models import (
     RiskTier,
     AutonomyTier,
 )
+from vad.plugins.claude_code.hooks.subagent_stop import evidence_path_for
 from vad.decision.dor_gate import DoRGate
 from vad.policy.quality_gates import QualityGateRunner
 
@@ -80,7 +81,7 @@ class VADMCPServer:
             ),
             MCPToolDefinition(
                 name="vad_release_gate",
-                description="Evaluate whether artifact passes all release quality and attestation gates.",
+                description="Preview claimed readiness only. Release requires an authoritative VAD policy decision.",
                 inputSchema={
                     "type": "object",
                     "properties": {
@@ -161,35 +162,32 @@ class VADMCPServer:
     def _tool_evidence_inspect(self, args: Dict[str, Any]) -> Dict[str, Any]:
         item_id = args.get("item_id")
         ev_dir = self.workspace_root / "evidence"
+        if ev_dir.is_symlink() or ev_dir.absolute() != ev_dir.resolve():
+            raise ValueError("Linked evidence directory")
         if not ev_dir.exists():
             return {"evidence": [], "message": "No evidence directory found"}
 
         records = []
-        if item_id:
-            target = ev_dir / f"{item_id}.json"
-            if target.exists():
-                records.append(json.loads(target.read_text()))
-        else:
-            for p in sorted(ev_dir.glob("*.json")):
-                try:
-                    records.append(json.loads(p.read_text()))
-                except Exception:
-                    pass
+        identifiers = [item_id] if item_id is not None else [p.stem for p in sorted(ev_dir.glob("*.json"))]
+        for identifier in identifiers:
+            target = evidence_path_for(ev_dir, identifier)
+            if target.is_file() and target.stat().st_nlink == 1:
+                records.append(json.loads(target.read_text(encoding="utf-8")))
 
         return {"count": len(records), "evidence": records}
 
     def _tool_release_gate(self, args: Dict[str, Any]) -> Dict[str, Any]:
-        artifact_id = args.get("artifact_id", "artifact-1")
-        has_attestation = args.get("has_attestation", True)
-        coverage = args.get("test_coverage", 85.0)
-
-        passed = has_attestation and (coverage >= 80.0)
+        attested = args.get("has_attestation") is True
+        coverage = args.get("test_coverage")
+        sufficient = type(coverage) in (int, float) and 80 <= coverage <= 100
         return {
-            "artifact_id": artifact_id,
-            "release_admitted": passed,
+            "artifact_id": args.get("artifact_id"),
+            "release_admitted": False,
+            "advisory_only": True,
+            "claims_sufficient": bool(args.get("artifact_id") and attested and sufficient),
             "checks": {
-                "dsse_attestation": "passed" if has_attestation else "missing",
-                "minimum_coverage": "passed" if coverage >= 80.0 else "failed",
+                "dsse_attestation": "claimed" if attested else "missing",
+                "minimum_coverage": "claimed" if sufficient else "insufficient",
             },
         }
 

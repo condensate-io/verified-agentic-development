@@ -1,10 +1,22 @@
 """SubagentStop Hook: Validates subagent outputs and ensures evidence artifacts are persisted."""
 
 import json
+import re
 from pathlib import Path
 import sys
 from typing import Any, Dict, Optional
 from pydantic import BaseModel
+
+
+def evidence_path_for(directory: Path, item_id: str) -> Path:
+    if not isinstance(item_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,159}", item_id):
+        raise ValueError("Invalid evidence identifier")
+    target = directory / f"{item_id}.json"
+    if (item_id.lower().startswith("id_rsa") or target.is_reserved() or directory.is_symlink()
+            or target.is_symlink() or directory.resolve() != directory.absolute()
+            or target.resolve().parent != directory.resolve()):
+        raise ValueError("Invalid evidence path")
+    return target
 
 
 class SubagentStopResult(BaseModel):
@@ -37,9 +49,9 @@ class SubagentStopHook:
 
         evidence_path = None
         if evidence_data:
-            target_file = self.evidence_dir / f"{task_id}.json"
             try:
-                with open(target_file, "w", encoding="utf-8") as f:
+                target_file = evidence_path_for(self.evidence_dir, task_id)
+                with open(target_file, "x", encoding="utf-8") as f:
                     json.dump(
                         {
                             "id": task_id,

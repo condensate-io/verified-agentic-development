@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from vad.repo.workspace import WorkspaceSandbox
 
 
@@ -7,7 +9,7 @@ def test_writable_workspace_resolves_inside_root(tmp_path):
     decision = sandbox.resolve_write("src/app.py")
 
     assert decision.allowed is True
-    assert decision.path.endswith("src/app.py")
+    assert Path(decision.path) == tmp_path.resolve() / "src" / "app.py"
 
 
 def test_workspace_denies_path_traversal(tmp_path):

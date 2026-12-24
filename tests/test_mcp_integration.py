@@ -95,5 +95,7 @@ def test_mcp_server_vad_release_gate():
     }
     resp = server.handle_jsonrpc(req)
     data = json.loads(resp["result"]["content"][0]["text"])
-    assert data["release_admitted"] is True
-    assert data["checks"]["dsse_attestation"] == "passed"
+    assert data["release_admitted"] is False
+    assert data["claims_sufficient"] and data["advisory_only"]
+    assert not server._tool_release_gate({})["claims_sufficient"]
+    assert data["checks"]["dsse_attestation"] == "claimed"

@@ -196,7 +196,10 @@ def json_safe(payload: dict[str, Any]) -> str:
 def _bounded_summary(value: str, *, limit: int = 360) -> str:
     if len(value) <= limit:
         return value
-    return f"{value[:limit - 14]}...[truncated]"
+    suffix = "...[truncated]"
+    if "[REDACTED]" in value and "[REDACTED]" not in value[:limit - len(suffix)]:
+        suffix += " [REDACTED]"
+    return value[:limit - len(suffix)] + suffix
 
 
 def gateway_tool_registry() -> dict[str, GatewayToolDefinition]:

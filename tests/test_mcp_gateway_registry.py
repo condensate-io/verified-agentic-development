@@ -242,3 +242,13 @@ def test_gateway_security_audit_records_client_identity_in_tool_events(tmp_path)
     assert "raw-secret" not in " ".join(event.summary for event in events)
     assert events[1].status.value == "blocked"
     assert events[2].evidence_digest == digest
+
+
+def test_truncated_summary_preserves_redaction_without_exceeding_limit():
+    from vad.control_plane.mcp_gateway import _bounded_summary
+
+    for text in ("x" * 400 + "[REDACTED]", "[REDACTED]" + "x" * 400):
+        summary = _bounded_summary(text)
+        assert len(summary) <= 360
+        assert summary.count("[REDACTED]") == 1
+        assert "[truncated]" in summary

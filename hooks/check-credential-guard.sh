@@ -65,7 +65,7 @@ SECRET_PATTERNS = [
     (r"sk-[a-zA-Z0-9_-]{20,}", "OpenAI API Secret Key"),
     (r"(?:ghp|gho|ghu|ghs|ghr)_[a-zA-Z0-9]{36}", "GitHub Personal Access Token"),
     (r"xox[baprs]-[0-9a-zA-Z]{10,}", "Slack API Token"),
-    (r"(?:api[_-]?key|secret[_-]?key|auth[_-]?token|password)\s*[:=]\s*[\"'\"][A-Za-z0-9+/=_.!-]{12,}[\"'\"]", "High-entropy credential assignment"),
+    (r"(?:api[_-]?key|secret[_-]?key|auth[_-]?token|password)\s*[:=]\s*[\"\x27\"][A-Za-z0-9+/=_.!-]{12,}[\"\x27\"]", "High-entropy credential assignment"),
 ]
 
 for pattern, desc in SECRET_PATTERNS:

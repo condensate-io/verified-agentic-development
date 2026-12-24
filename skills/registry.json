@@ -1,0 +1,443 @@
+{
+  "agents": {
+    "agents/cli-test_agent.yaml": {
+      "category": "agents",
+      "conditions": [
+        "Keep fixture in isolated tests with disposable worktrees and no credentials or network."
+      ],
+      "path": "agents/cli-test_agent.yaml",
+      "registered_at": "2026-12-23T23:55:13.255196+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 CLI test fixture grants scoped test and editing tools without push or raw shell. Repository metadata does not require network access. Working bytes match HEAD.",
+      "risk_score": 27.0,
+      "sha256": "b5902bd030956470f9d0eb826b14998c7e5d2f58f23690c3308f40318807be55",
+      "size_bytes": 248,
+      "verdict": "CONDITIONAL"
+    },
+    "hooks/check-agent-integrity.sh": {
+      "category": "agents",
+      "conditions": [
+        "Validate event schema, pin the registry, disable bypass and permit only explicitly known built-ins without a verified file."
+      ],
+      "path": "hooks/check-agent-integrity.sh",
+      "registered_at": "2026-12-23T23:55:13.181436+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Checks found agent files against registry digests. Missing files can be treated as built-ins and malformed input can skip checks. Working bytes match HEAD.",
+      "risk_score": 40.0,
+      "sha256": "94592884b9108e02382cc0479dc9766129106403a76fc10e20b0490bd344298e",
+      "size_bytes": 2635,
+      "verdict": "CONDITIONAL"
+    },
+    "vad/agents/card.py": {
+      "category": "agents",
+      "conditions": [
+        "Confine sample defaults to examples. Exclude rendered samples from sign-off and evidence stores.",
+        "Validate all prompt content, identities and permissions independently before use."
+      ],
+      "path": "vad/agents/card.py",
+      "registered_at": "2026-12-23T23:55:12.876675+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Renders metadata and Markdown without executing templates. Defaults include ready status, approvals and passing evidence examples. Builder and approver strings do not establish independent identity. Working bytes match HEAD.",
+      "risk_score": 46.0,
+      "sha256": "04e19bd1c44d32ce9519c9401fcb3dea83d77cee224b0a5d03de10180fcc48cf",
+      "size_bytes": 8901,
+      "verdict": "CONDITIONAL"
+    },
+    "vad/agents/lifecycle_prompts.py": {
+      "category": "agents",
+      "conditions": [
+        "Require authorized incident scope before containment and restrict teardown to owned ephemeral resources.",
+        "Replace template assertions with measured results and independent attestations."
+      ],
+      "path": "vad/agents/lifecycle_prompts.py",
+      "registered_at": "2026-12-23T23:55:12.944034+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Static templates preserve builder separation and proof obligations. Triage language calls for immediate containment and integration examples prefill results. Text alone cannot establish operational authority. Working bytes match HEAD.",
+      "risk_score": 34.0,
+      "sha256": "d382cacaba6fe8cdca488c2877db2643912b1e44179757278f48c4ab8e5f8afe",
+      "size_bytes": 13119,
+      "verdict": "CONDITIONAL"
+    },
+    "vad/plugins/claude_code/hooks/subagent_stop.py": {
+      "category": "agents",
+      "conditions": [
+        "Use a private, link-free evidence directory protected against concurrent path replacement.",
+        "Validate status, task binding and redaction before persistence and verify evidence independently."
+      ],
+      "path": "vad/plugins/claude_code/hooks/subagent_stop.py",
+      "registered_at": "2026-12-23T23:55:13.111825+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Revised task identifiers and resolved-path checks constrain filenames. Exclusive creation prevents clobbering and successful tasks require evidence. Nonempty content alone does not establish correctness. Re-reviewed working changes against HEAD.",
+      "risk_score": 35.0,
+      "sha256": "a038b0fb14b6140db681be435f53c32c07d9c6137820b753f5ec9b7adc7a50b6",
+      "size_bytes": 3382,
+      "verdict": "CONDITIONAL"
+    },
+    "vad/plugins/claude_code/review_agents.py": {
+      "category": "agents",
+      "conditions": [
+        "Bind identities to actual independent harnesses, compute MEES from the diff and require all mandated review records.",
+        "Verify the attestation separately against the reviewed revision."
+      ],
+      "path": "vad/plugins/claude_code/review_agents.py",
+      "registered_at": "2026-12-23T23:55:13.020171+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 MEES routing adds domain and adversarial roles and rejects identical harness names. A roster, string scans and summary mentioning DSSE cannot establish that each reviewer signed. Working bytes match HEAD.",
+      "risk_score": 45.0,
+      "sha256": "ee12072fc174b1558520824979f1eb3590ca7d113e214b85679d65312654f2f5",
+      "size_bytes": 8169,
+      "verdict": "CONDITIONAL"
+    }
+  },
+  "commands": {
+    "vad/plugins/claude_code/commands.py": {
+      "category": "commands",
+      "conditions": [
+        "Use an isolated trusted workspace with link-free, sanitized evidence and approved verification commands.",
+        "Treat sample results and routing messages as demonstrations. Require actual receipts and independent reviews for all transitions."
+      ],
+      "path": "vad/plugins/claude_code/commands.py",
+      "registered_at": "2026-12-23T23:55:13.326755+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Fixed dispatch table limits commands. Verification runs project code, evidence listing reads matching JSON and multiple actions report synthetic results or reviewer selection. Working bytes match HEAD.",
+      "risk_score": 52.0,
+      "sha256": "04a4dbea505a197ea2155791ec99743504db37ef65a3865985d3e7f7e1775253",
+      "size_bytes": 8918,
+      "verdict": "CONDITIONAL"
+    }
+  },
+  "hooks": {
+    "hooks/check-credential-guard.sh": {
+      "category": "hooks",
+      "conditions": [
+        "Require validated payloads, trusted interpreter and disabled bypass. Run an independent secret scan before persistence."
+      ],
+      "path": "hooks/check-credential-guard.sh",
+      "registered_at": "2026-12-23T23:55:14.030638+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Repaired quoting verified under Git Bash. Benign input exits 0 and both quoting styles on synthetic assignments exit 2 without echoing values. Invalid JSON and unrecognized patterns can pass. Re-reviewed working changes against HEAD.",
+      "risk_score": 33.0,
+      "sha256": "4baa0740651cc0e770fcc8f14b4e0cc3b747d5de1a6d6ed4577ef4130661fc7a",
+      "size_bytes": 2343,
+      "verdict": "CONDITIONAL"
+    },
+    "hooks/check-destructive-bash.sh": {
+      "category": "hooks",
+      "conditions": [
+        "Validate input and rules before invocation, disable bypass and redact command-bearing diagnostics.",
+        "Require human approval on ask, block deny and independently restrict the executable list."
+      ],
+      "path": "hooks/check-destructive-bash.sh",
+      "registered_at": "2026-12-23T23:55:14.096189+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Loads deny and ask patterns and exposes matching command text in diagnostics. Missing rules can leave an empty list. Working bytes match HEAD.",
+      "risk_score": 49.0,
+      "sha256": "6cf24e80336952a4de23f68d8d869ffcf9c45ed45d6bd6399f2800d03e8d73a1",
+      "size_bytes": 2600,
+      "verdict": "CONDITIONAL"
+    },
+    "hooks/check-eip-readiness.sh": {
+      "category": "hooks",
+      "conditions": [
+        "Bind a mandatory, trusted in-scope EIP path to every guarded action and sanitize diagnostics."
+      ],
+      "path": "hooks/check-eip-readiness.sh",
+      "registered_at": "2026-12-23T23:55:14.161997+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Checks referenced JSON or safe YAML for readiness and open questions. Absent references can skip checks and diagnostics may include question text. Working bytes match HEAD.",
+      "risk_score": 37.0,
+      "sha256": "e3bdd5a4687c1c3de6a3560d29e2d945a17bf110a63747e121f8bd1a241fb083",
+      "size_bytes": 2607,
+      "verdict": "CONDITIONAL"
+    },
+    "hooks/check-read-privacy.sh": {
+      "category": "hooks",
+      "conditions": [
+        "Canonicalize all file targets, disallow linked paths and enforce independent filesystem restrictions with bypass disabled."
+      ],
+      "path": "hooks/check-read-privacy.sh",
+      "registered_at": "2026-12-23T23:55:14.232196+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Basename checks cover common private filenames. Splitting command text cannot resolve all quoted paths, aliases or links. Working bytes match HEAD.",
+      "risk_score": 41.0,
+      "sha256": "f9319d27f61832628b6a7456a43a4f2dea47c2b864af3b7ae6d843dc856c7435",
+      "size_bytes": 2087,
+      "verdict": "CONDITIONAL"
+    },
+    "hooks/destructive-bash-rules.json": {
+      "category": "hooks",
+      "conditions": [
+        "Reject prohibited commands including every force push independently. Require explicit human approval on ask and verify rule integrity before use."
+      ],
+      "path": "hooks/destructive-bash-rules.json",
+      "registered_at": "2026-12-23T23:55:14.308320+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Shell guard data supplies deny and ask patterns without executing them. Force push matching is branch-specific and the list cannot cover all command variants. Working bytes match HEAD.",
+      "risk_score": 31.0,
+      "sha256": "43412505f5547ed7a32738e95e32d27a65e7a9e0c6daac2d5e69f8f1c392d2f4",
+      "size_bytes": 2665,
+      "verdict": "CONDITIONAL"
+    },
+    "hooks/platform/wsl-relay.sh": {
+      "category": "hooks",
+      "conditions": [
+        "Pin interpreter, PATH, distribution, immutable configuration and approved script targets. Reject caller-selected executable paths."
+      ],
+      "path": "hooks/platform/wsl-relay.sh",
+      "registered_at": "2026-12-23T23:55:14.373686+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Quoted argument forwarding preserves stdin. Sourcing platform configuration and selecting a script via shell or WSL assumes a trusted execution environment. Working bytes match HEAD.",
+      "risk_score": 50.0,
+      "sha256": "7107bf9135ad4af32fbd6e4337a7defb909f35f08114b6cb1876f29f133833ed",
+      "size_bytes": 5148,
+      "verdict": "CONDITIONAL"
+    },
+    "vad/plugins/claude_code/hooks/__init__.py": {
+      "category": "hooks",
+      "conditions": [],
+      "path": "vad/plugins/claude_code/hooks/__init__.py",
+      "registered_at": "2026-12-23T23:55:13.962291+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Inert hooks namespace marker. No event registration, file access or tool grants. Working bytes match HEAD.",
+      "risk_score": 1.0,
+      "sha256": "eee9ef5fc5a7f9f95cf13547e11f49fcd8364c9defcdee3e94fe7839c6aa93c4",
+      "size_bytes": 40,
+      "verdict": "ALLOW"
+    },
+    "vad/plugins/claude_code/hooks/destructive-bash-rules.json": {
+      "category": "hooks",
+      "conditions": [
+        "Pin rules and fail closed if loading fails. Independently deny prohibited operations and require explicit human confirmation for ask decisions."
+      ],
+      "path": "vad/plugins/claude_code/hooks/destructive-bash-rules.json",
+      "registered_at": "2026-12-23T23:55:13.395405+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Passive plugin pattern data classifies destructive operations and requests confirmation on selected commands. Pattern coverage cannot establish safety for arbitrary shell syntax. Working bytes match HEAD.",
+      "risk_score": 31.0,
+      "sha256": "43412505f5547ed7a32738e95e32d27a65e7a9e0c6daac2d5e69f8f1c392d2f4",
+      "size_bytes": 2665,
+      "verdict": "CONDITIONAL"
+    },
+    "vad/plugins/claude_code/hooks/guards.py": {
+      "category": "hooks",
+      "conditions": [
+        "Require validated payloads, mandatory bound EIP and pinned rules with bypass settings disabled.",
+        "Enforce sandbox permissions independently, redact diagnostics and block ask outcomes pending human approval."
+      ],
+      "path": "vad/plugins/claude_code/hooks/guards.py",
+      "registered_at": "2026-12-23T23:55:13.462029+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Composes privacy, credential, destructive command, agent and EIP guards. Optional references, bypass settings and permissive fallback can omit checks. Diagnostic strings may expose commands. Working bytes match HEAD.",
+      "risk_score": 51.0,
+      "sha256": "72f27a8591cc1ae33825c7414cbdb3b472f1a2a51d66557074cf6248e98cba3e",
+      "size_bytes": 15021,
+      "verdict": "CONDITIONAL"
+    },
+    "vad/plugins/claude_code/hooks/notification.py": {
+      "category": "hooks",
+      "conditions": [
+        "Accept only pre-redacted notifications and protect the local record directory.",
+        "Disable forwarding unless destination and data are explicitly authorized. Maintain a separate authoritative audit trail."
+      ],
+      "path": "vad/plugins/claude_code/hooks/notification.py",
+      "registered_at": "2026-12-23T23:55:13.528281+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Records message content and metadata locally and can forward to a configured URL. Delivery errors can be suppressed. Working bytes match HEAD.",
+      "risk_score": 55.0,
+      "sha256": "a1af1a02905baf1a0579da7a06d5d07b883e30da4b002d42cf87384cd1b1d991",
+      "size_bytes": 2301,
+      "verdict": "CONDITIONAL"
+    },
+    "vad/plugins/claude_code/hooks/post_tool_use.py": {
+      "category": "hooks",
+      "conditions": [
+        "Supply only non-secret trusted identifiers and bounded numeric telemetry. Monitor audit delivery separately."
+      ],
+      "path": "vad/plugins/claude_code/hooks/post_tool_use.py",
+      "registered_at": "2026-12-23T23:55:13.594696+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Revised audit and ledger use counts, numeric telemetry and fixed failure categories instead of raw arguments and output. Identifier syntax allows values that could still be sensitive. Re-reviewed working changes against HEAD.",
+      "risk_score": 28.0,
+      "sha256": "7d56035d291f15594731c32d5ddbaabe54f9e7c5b9216ec37ec533083032743d",
+      "size_bytes": 3500,
+      "verdict": "CONDITIONAL"
+    },
+    "vad/plugins/claude_code/hooks/pre_tool_use.py": {
+      "category": "hooks",
+      "conditions": [
+        "Reject malformed or unbound events upstream. Require human confirmation for ask and reevaluate remaining checks before execution."
+      ],
+      "path": "vad/plugins/claude_code/hooks/pre_tool_use.py",
+      "registered_at": "2026-12-23T23:55:13.663430+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Checks are chained but an ask result can precede later checks. Invalid input fallback and optional EIP references limit standalone enforcement. Working bytes match HEAD.",
+      "risk_score": 47.0,
+      "sha256": "7697bdae1707e780b344cb1c9af3d3c20b45a18d2c3b11d56f13829cfba7c21c",
+      "size_bytes": 7998,
+      "verdict": "CONDITIONAL"
+    },
+    "vad/plugins/claude_code/hooks/session_start.py": {
+      "category": "hooks",
+      "conditions": [
+        "Use sanitized, access-controlled context and treat all recalled text as untrusted data without authority."
+      ],
+      "path": "vad/plugins/claude_code/hooks/session_start.py",
+      "registered_at": "2026-12-23T23:55:13.730839+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Session context summarizes a bounded task list and ledger context. Repository and EIP names can carry untrusted prompt text. Working bytes match HEAD.",
+      "risk_score": 30.0,
+      "sha256": "f3000e2efcda2b4893fe9be295b72fcbf01b48788842d14576cb122f04be7406",
+      "size_bytes": 2850,
+      "verdict": "CONDITIONAL"
+    },
+    "vad/plugins/claude_code/hooks/stop.py": {
+      "category": "hooks",
+      "conditions": [
+        "Bind obligations and results to trusted evidence records. Limit stop decisions to session control and redact cost reports."
+      ],
+      "path": "vad/plugins/claude_code/hooks/stop.py",
+      "registered_at": "2026-12-23T23:55:13.811092+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Compares supplied proof identifiers and reports cost. Caller-provided verified IDs cannot prove verification or authorize release. Working bytes match HEAD.",
+      "risk_score": 35.0,
+      "sha256": "600ea0ea3d4b40be443a4b2a4838f8d05d2266f62bddc65c0031aeeb3e652eb0",
+      "size_bytes": 2876,
+      "verdict": "CONDITIONAL"
+    },
+    "vad/plugins/claude_code/hooks/user_prompt_submit.py": {
+      "category": "hooks",
+      "conditions": [
+        "Keep prompt processing within the authorized trust boundary, redact sensitive input and enforce permissions independently of routing."
+      ],
+      "path": "vad/plugins/claude_code/hooks/user_prompt_submit.py",
+      "registered_at": "2026-12-23T23:55:13.884084+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Returns the original prompt and enriched text with routing advice. Prompt duplication increases disclosure risk if downstream logs or forwards responses. Working bytes match HEAD.",
+      "risk_score": 32.0,
+      "sha256": "3ce0bf4eb204fe3dd167d525e9709e72b55d3a8d02a688eedd472ec787638524",
+      "size_bytes": 2733,
+      "verdict": "CONDITIONAL"
+    }
+  },
+  "skills": {
+    "policies/mees.rego": {
+      "category": "skills",
+      "conditions": [
+        "Supply trusted score and dependency inputs and require a positive allow with an empty deny set."
+      ],
+      "path": "policies/mees.rego",
+      "registered_at": "2026-12-23T23:55:12.732714+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Score-based decisions and the new dependency denial can overlap. Declarative rules have no direct process or file operations. Working bytes match HEAD.",
+      "risk_score": 32.0,
+      "sha256": "9543ac22ec3595d6bc4bf03685e1fc2707c0ac4b64b8889e656214e6b02e60b6",
+      "size_bytes": 1267,
+      "verdict": "CONDITIONAL"
+    },
+    "policies/vad.rego": {
+      "category": "skills",
+      "conditions": [
+        "Bind policy inputs to trusted identity, environment and evidence records.",
+        "Require approved tool membership and reject every explicit denial before considering allow."
+      ],
+      "path": "policies/vad.rego",
+      "registered_at": "2026-12-23T23:55:12.803116+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Checks reviewer separation, risk, freshness, drift and authorization. Exact matches for tool and environment names depend on canonical inputs. Working bytes match HEAD.",
+      "risk_score": 39.0,
+      "sha256": "125d7059298f31926a746f10493dcf3a72382d6f500d616cb663a6b0356a5baf",
+      "size_bytes": 5790,
+      "verdict": "CONDITIONAL"
+    },
+    "vad/guards/execution.py": {
+      "category": "skills",
+      "conditions": [
+        "Run only independently approved proof commands in a disposable, network-disabled sandbox without secrets or host mounts.",
+        "Apply external time and resource limits and redact all output before retention."
+      ],
+      "path": "vad/guards/execution.py",
+      "registered_at": "2026-12-23T23:55:12.389406+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Argument vectors and command checks avoid shell interpolation. Python and pytest can execute project code. Output and resource use are not bounded by the executable list. Working bytes match HEAD.",
+      "risk_score": 57.0,
+      "sha256": "38afe659ea019dbf4cde128931b31e3c378704bf8e76e16cb0388a5bc99cbdcb",
+      "size_bytes": 2291,
+      "verdict": "CONDITIONAL"
+    },
+    "vad/guards/filesystem.py": {
+      "category": "skills",
+      "conditions": [
+        "Use a link-free workspace with protected parent directories and no concurrent path replacement.",
+        "Enforce private-file exclusions and scoped write permissions at file open."
+      ],
+      "path": "vad/guards/filesystem.py",
+      "registered_at": "2026-12-23T23:55:12.456487+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Refuses absolute paths and resolved escapes with read-only default. A path check alone cannot prevent link replacement between check and use. Working bytes match HEAD.",
+      "risk_score": 43.0,
+      "sha256": "b920a9ed286c02a26916f26c078bfd22f404dfbe78999d6f9f82cf428e6b90a8",
+      "size_bytes": 1602,
+      "verdict": "CONDITIONAL"
+    },
+    "vad/guards/memory.py": {
+      "category": "skills",
+      "conditions": [],
+      "path": "vad/guards/memory.py",
+      "registered_at": "2026-12-23T23:55:12.531992+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Explicit local or policy-scoped memory authorization follows deny checks. The guard itself does not transfer memory or expose a tool. Working bytes match HEAD.",
+      "risk_score": 17.0,
+      "sha256": "4d1f22ccefad3c0aa0597886e5d5829c433fe65d20db9b1531ec1706e87f419a",
+      "size_bytes": 666,
+      "verdict": "ALLOW"
+    },
+    "vad/guards/models.py": {
+      "category": "skills",
+      "conditions": [],
+      "path": "vad/guards/models.py",
+      "registered_at": "2026-12-23T23:55:12.598942+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Tier selection is policy checked and deny results take precedence. The decision logic does not transmit prompts to providers. Working bytes match HEAD.",
+      "risk_score": 16.0,
+      "sha256": "374e48ab3da697ce3b50322b037f78cb73ad19b0141a5f967444b09a36a43bef",
+      "size_bytes": 748,
+      "verdict": "ALLOW"
+    },
+    "vad/guards/tools.py": {
+      "category": "skills",
+      "conditions": [
+        "Require canonical tool names and membership in a trusted, explicit EIP allowlist before dispatch.",
+        "Fail closed on policy errors."
+      ],
+      "path": "vad/guards/tools.py",
+      "registered_at": "2026-12-23T23:55:12.669331+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Absence of a denial can suffice for the decision. This does not establish that an unfamiliar tool is authorized. Working bytes match HEAD.",
+      "risk_score": 41.0,
+      "sha256": "5812355ced71f4768124329ab6250660ce9a4346b8e737391c97a05cc5e42d29",
+      "size_bytes": 609,
+      "verdict": "CONDITIONAL"
+    },
+    "vad/plugins/__init__.py": {
+      "category": "skills",
+      "conditions": [],
+      "path": "vad/plugins/__init__.py",
+      "registered_at": "2026-12-23T23:55:12.087037+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Package marker only. No imports, initialization behavior or runtime capabilities. Working bytes match HEAD.",
+      "risk_score": 1.0,
+      "sha256": "fc24e89c4b4a5c548d965f42e93f9ecfa7a2e00d8cf12c3f3868d5ebe00e4de3",
+      "size_bytes": 22,
+      "verdict": "ALLOW"
+    },
+    "vad/plugins/claude_code/__init__.py": {
+      "category": "skills",
+      "conditions": [],
+      "path": "vad/plugins/claude_code/__init__.py",
+      "registered_at": "2026-12-23T23:55:12.309272+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Comment identifying the Claude Code package. Importing this marker cannot install hooks or activate a server. Working bytes match HEAD.",
+      "risk_score": 1.0,
+      "sha256": "9b8632d6b12c9eec39dff04c1a33aad504ce03700e5e28dced01e16d2cdc1d5d",
+      "size_bytes": 34,
+      "verdict": "ALLOW"
+    },
+    "vad/plugins/claude_code/mcp_integration.py": {
+      "category": "skills",
+      "conditions": [
+        "Restrict clients to their own immutable, pre-redacted evidence workspace.",
+        "Accept only independently verified policy and evidence decisions for release or task admission."
+      ],
+      "path": "vad/plugins/claude_code/mcp_integration.py",
+      "registered_at": "2026-12-23T23:55:12.154888+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Static MCP handlers do not expose push confirmation. Revised release preview denies admission even on sufficient claims. Evidence reads validate names, resolved paths and link counts. Entire evidence records are returned and some checks use sample inputs. Re-reviewed working changes against HEAD.",
+      "risk_score": 38.0,
+      "sha256": "be2279d1035b59ea336bd0bb59a99c4a5c477664194eff82b0493692a676e7d3",
+      "size_bytes": 8669,
+      "verdict": "CONDITIONAL"
+    },
+    "vad/plugins/claude_code/settings_injector.py": {
+      "category": "skills",
+      "conditions": [
+        "Allow only explicitly authorized, link-free project settings with valid JSON and a recoverable backup.",
+        "Check the installed command bodies and trusted interpreter before activation."
+      ],
+      "path": "vad/plugins/claude_code/settings_injector.py",
+      "registered_at": "2026-12-23T23:55:12.224785+00:00",
+      "report": "skill-guard-domain-reviewer \u2014 Installs predefined Python hook commands. A supplied destination and fallback on malformed JSON could replace existing controls. ID checks alone do not verify installed content. Working bytes match HEAD.",
+      "risk_score": 48.0,
+      "sha256": "e0cee109226f52f0606a6ea88245cc90a904e4809a9e60d2d082b172cc75689e",
+      "size_bytes": 5062,
+      "verdict": "CONDITIONAL"
+    }
+  }
+}

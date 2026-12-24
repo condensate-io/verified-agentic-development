@@ -1,0 +1,20 @@
+id: api_sql
+status: ready
+requirements:
+- id: R
+  expected: Read an initial SQLite value through a Python API
+  existing: Neither file exists
+  acceptance: A fresh in-memory database yields 42 through api(db).
+  edits:
+  - path: app.py
+    language: python
+    after: 'def api(db): return db.execute(''select x from t'').fetchone()[0]'
+    proofs:
+    - check1
+  - path: db.sql
+    language: sql
+    after: create table t(x integer); insert into t values(42);
+    proofs:
+    - check2
+integration:
+- integration
